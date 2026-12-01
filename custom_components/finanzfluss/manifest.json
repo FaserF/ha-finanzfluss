@@ -1,6 +1,9 @@
 {
   "domain": "finanzfluss",
   "name": "Finanzfluss Copilot",
+  "categories": [
+    "finance"
+  ],
   "codeowners": [
     "@FaserF"
   ],

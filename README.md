@@ -1,11 +1,13 @@
 # Finanzfluss Copilot (for Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-finanzfluss.svg?style=flat-square)](https://github.com/FaserF/ha-finanzfluss/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-finanzfluss/latest/finanzfluss.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-finanzfluss/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-finanzfluss.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=finanzfluss)
 [![CI Orchestrator](https://github.com/FaserF/ha-finanzfluss/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-finanzfluss/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A **Home Assistant custom integration** for [Finanzfluss Copilot](https://www.finanzfluss.de/), the German personal finance dashboard. It synchronises your accounts, budgets, cashflow, inflation data and investment portfolio directly into Home Assistant — enabling automations, Lovelace dashboards, and long-term history tracking.
 
@@ -58,18 +60,19 @@ A **Home Assistant custom integration** for [Finanzfluss Copilot](https://www.fi
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Via HACS (Recommended)
+### Via Home Assistant Marketplace (fka HACS) (Recommended)
 
 This integration is fully compatible with [HACS](https://hacs.xyz/).
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FaserF&repository=ha-finanzfluss&category=integration)
 
 > [!NOTE]
-> This integration is currently a **custom repository**. Add it manually to HACS:
+> This integration is currently a **custom repository**. Add it manually to Home Assistant Marketplace (fka HACS):
 
-1. Open HACS → **Integrations** → ⋮ → **Custom repositories**
+1. Open Home Assistant Marketplace (fka HACS) → **Integrations** → ⋮ → **Custom repositories**
 2. Add `FaserF/ha-finanzfluss` with category **Integration**
 3. Search for **Finanzfluss** and install
 4. Restart Home Assistant
@@ -81,6 +84,7 @@ This integration is fully compatible with [HACS](https://hacs.xyz/).
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 
