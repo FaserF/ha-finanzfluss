@@ -128,7 +128,7 @@ class FinanzflussAccountSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._account_id = account_id
-        self._attr_unique_id = f"finanzfluss_account_{account_id}"
+        self._attr_unique_id = f"finanzfluss_account_{self._entry_id}_{account_id}"
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
 
@@ -167,7 +167,7 @@ class FinanzflussAccountSensor(FinanzflussBaseEntity):
                     val = float(raw_state)
                     if val > 0:
                         return val, dict(getattr(st, "attributes", None) or {})
-                except ValueError, TypeError:
+                except (ValueError, TypeError):
                     pass
         return None, {}
 
@@ -300,7 +300,7 @@ class FinanzflussNetWorthSensor(FinanzflussBaseEntity):
                     val = float(raw_state)
                     if val > 0:
                         return val
-                except ValueError, TypeError:
+                except (ValueError, TypeError):
                     pass
         return None
 
@@ -593,7 +593,9 @@ class FinanzflussBudgetBucketSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._bucket_id = bucket_id
-        self._attr_unique_id = f"finanzfluss_budget_bucket_{bucket_id}"
+        self._attr_unique_id = (
+            f"finanzfluss_budget_bucket_{self._entry_id}_{bucket_id}"
+        )
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
         self._attr_native_unit_of_measurement = "EUR"
@@ -646,7 +648,9 @@ class FinanzflussBudgetBucketRemainingSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._bucket_id = bucket_id
-        self._attr_unique_id = f"finanzfluss_budget_bucket_remaining_{bucket_id}"
+        self._attr_unique_id = (
+            f"finanzfluss_budget_bucket_remaining_{self._entry_id}_{bucket_id}"
+        )
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
         self._attr_native_unit_of_measurement = "EUR"
@@ -911,7 +915,9 @@ class FinanzflussInvestmentPositionSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._position_id = position_id
-        self._attr_unique_id = f"finanzfluss_investment_position_{position_id}"
+        self._attr_unique_id = (
+            f"finanzfluss_investment_position_{self._entry_id}_{position_id}"
+        )
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
         self._attr_native_unit_of_measurement = "EUR"
@@ -970,7 +976,9 @@ class FinanzflussExemptionOrderSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._order_id = order_id
-        self._attr_unique_id = f"finanzfluss_exemption_order_{order_id}"
+        self._attr_unique_id = (
+            f"finanzfluss_exemption_order_{self._entry_id}_{order_id}"
+        )
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
         self._attr_native_unit_of_measurement = "EUR"

@@ -80,7 +80,7 @@ This integration is fully compatible with [HACS](https://hacs.xyz/).
 ### Manual Installation
 
 1. Download the latest release from the [Releases page](https://github.com/FaserF/ha-finanzfluss/releases).
-2. Extract the `custom_components/finanzfluss/` folder into your HA `config/custom_components/` directory.
+2. Extract the zip contents into your HA `config/custom_components/finanzfluss/` directory.
 3. Restart Home Assistant.
 
 ---
@@ -113,6 +113,7 @@ After the initial setup, click **Configure** on the integration card to adjust b
 | **Update interval** | 1440 min (24 h) | How frequently to poll the Finanzfluss API. Minimum: 10 minutes. |
 | **New email** | *(empty)* | Change the login email address. Leave empty to keep the current one. |
 | **New password** | *(empty)* | Change the login password. Leave empty to keep the current one. |
+| **Fallback calculation** | `false` | Compute total balance/depot fallbacks when API summaries omit values. |
 
 > [!NOTE]
 > If you fill in both email **and** password, the integration will re-authenticate immediately and update the stored tokens. If MFA is enabled on the account, you will be prompted for a fresh OTP code.
@@ -464,7 +465,7 @@ action:
 ## 🔒 Privacy & Security
 
 - All API calls go **directly** to `hippoverse.finanzfluss.de` — no third-party relay or cloud bridge
-- Credentials stored **encrypted** in the HA config entry store
+- Credentials are stored in the Home Assistant config entry store (`.storage/core.config_entries`)
 - Token refresh happens **automatically** — no password re-entry after initial setup
 - The anti-ban mechanism (5–30 s random jitter + exponential backoff) protects your account from being rate-limited or blocked
 
