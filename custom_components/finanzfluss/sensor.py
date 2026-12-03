@@ -10,7 +10,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -44,53 +44,74 @@ async def async_setup_entry(
         FinanzflussSubscriptionSensor(coordinator),
     ]
 
-    # Dynamically create sensors for accounts
-    accounts = coordinator.data.get("accounts", [])
-    for account in accounts:
-        entities.append(FinanzflussAccountSensor(coordinator, account["id"]))
-
-    # Dynamically create sensors for budget buckets
-    buckets = coordinator.data.get("budgets", {}).get("buckets", [])
-    for bucket in buckets:
-        entities.append(FinanzflussBudgetBucketSensor(coordinator, bucket["id"]))
-        entities.append(
-            FinanzflussBudgetBucketRemainingSensor(coordinator, bucket["id"])
-        )
-
-    # Check for Finanzfluss Plus tier (or fallback if investment positions exist)
-    sub = coordinator.data.get("subscription") or {}
-    has_plus = (
-        sub.get("tier") == "plus"
-        or sub.get("isActive") is True
-        or bool((coordinator.data.get("investments") or {}).get("positions"))
-        or bool((coordinator.data.get("investments") or {}).get("breakdown"))
-    )
-
-    if has_plus:
-        entities.append(FinanzflussInvestmentTotalSensor(coordinator))
-        investments = (coordinator.data.get("investments") or {}).get("breakdown") or (
-            coordinator.data.get("investments") or {}
-        ).get("positions", [])
-        for position in investments:
-            entities.append(
-                FinanzflussInvestmentPositionSensor(coordinator, position["id"])
-            )
-
-    exemption_orders = coordinator.data.get("exemption_orders", [])
-    for order in exemption_orders:
-        order_id = (
-            order.get("id")
-            or (
-                order.get("account", {}).get("id")
-                if isinstance(order.get("account"), dict)
-                else None
-            )
-            or order.get("bank")
-        )
-        if order_id is not None:
-            entities.append(FinanzflussExemptionOrderSensor(coordinator, order_id))
-
     async_add_entities(entities)
+
+    added_dynamic: set[str] = set()
+
+    @callback
+    def _async_add_dynamic_entities() -> None:
+        if not coordinator.data:
+            return
+        dyn: list[SensorEntity] = []
+
+        for account in coordinator.data.get("accounts", []):
+            key = f"acct_{account['id']}"
+            if key not in added_dynamic:
+                added_dynamic.add(key)
+                dyn.append(FinanzflussAccountSensor(coordinator, account["id"]))
+
+        for bucket in (coordinator.data.get("budgets") or {}).get("buckets", []):
+            key = f"bucket_{bucket['id']}"
+            if key not in added_dynamic:
+                added_dynamic.add(key)
+                dyn.append(FinanzflussBudgetBucketSensor(coordinator, bucket["id"]))
+                dyn.append(
+                    FinanzflussBudgetBucketRemainingSensor(coordinator, bucket["id"])
+                )
+
+        sub = coordinator.data.get("subscription") or {}
+        has_plus = (
+            sub.get("tier") == "plus"
+            or sub.get("isActive") is True
+            or bool((coordinator.data.get("investments") or {}).get("positions"))
+            or bool((coordinator.data.get("investments") or {}).get("breakdown"))
+        )
+        if has_plus:
+            if "inv_total" not in added_dynamic:
+                added_dynamic.add("inv_total")
+                dyn.append(FinanzflussInvestmentTotalSensor(coordinator))
+            investments = (coordinator.data.get("investments") or {}).get(
+                "breakdown"
+            ) or (coordinator.data.get("investments") or {}).get("positions", [])
+            for position in investments:
+                key = f"inv_{position['id']}"
+                if key not in added_dynamic:
+                    added_dynamic.add(key)
+                    dyn.append(
+                        FinanzflussInvestmentPositionSensor(coordinator, position["id"])
+                    )
+
+        for order in coordinator.data.get("exemption_orders", []):
+            order_id = (
+                order.get("id")
+                or (
+                    order.get("account", {}).get("id")
+                    if isinstance(order.get("account"), dict)
+                    else None
+                )
+                or order.get("bank")
+            )
+            if order_id is not None and f"ex_{order_id}" not in added_dynamic:
+                added_dynamic.add(f"ex_{order_id}")
+                dyn.append(FinanzflussExemptionOrderSensor(coordinator, order_id))
+
+        if dyn:
+            async_add_entities(dyn)
+
+    config_entry.async_on_unload(
+        coordinator.async_add_listener(_async_add_dynamic_entities)
+    )
+    _async_add_dynamic_entities()
 
 
 class FinanzflussBaseEntity(
