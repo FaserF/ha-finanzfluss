@@ -12,8 +12,8 @@ from .const import DOMAIN
 
 TO_REDACT = {
     "password",
-    "REDACTED_SECRET_98316",
-    "REDACTED_SECRET_23490",
+    "ff_access_token",
+    "wapi_access_token",
     "access_token",
     "refresh_token",
     "authorization",

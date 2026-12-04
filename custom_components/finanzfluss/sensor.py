@@ -188,7 +188,7 @@ class FinanzflussAccountSensor(FinanzflussBaseEntity):
                     val = float(raw_state)
                     if val > 0:
                         return val, dict(getattr(st, "attributes", None) or {})
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     pass
         return None, {}
 
@@ -321,7 +321,7 @@ class FinanzflussNetWorthSensor(FinanzflussBaseEntity):
                     val = float(raw_state)
                     if val > 0:
                         return val
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     pass
         return None
 
@@ -614,9 +614,7 @@ class FinanzflussBudgetBucketSensor(FinanzflussBaseEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._bucket_id = bucket_id
-        self._attr_unique_id = (
-            f"finanzfluss_budget_bucket_{self._entry_id}_{bucket_id}"
-        )
+        self._attr_unique_id = f"finanzfluss_budget_bucket_{self._entry_id}_{bucket_id}"
         self._attr_device_class = SensorDeviceClass.MONETARY
         self._attr_state_class = SensorStateClass.TOTAL
         self._attr_native_unit_of_measurement = "EUR"

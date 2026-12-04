@@ -72,6 +72,8 @@ class FinanzflussDataUpdateCoordinator(DataUpdateCoordinator[dict]):
                 "In backoff period until %s due to API rate limiting / failures.",
                 self._backoff_until,
             )
+            if self.data is not None:
+                return self.data
             raise UpdateFailed(
                 f"Rate limited. Waiting until {self._backoff_until.isoformat()} before retrying."
             )

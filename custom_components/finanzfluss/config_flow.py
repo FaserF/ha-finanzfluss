@@ -326,7 +326,7 @@ class FinanzflussOptionsFlow(config_entries.OptionsFlow):
                     data_schema=vol.Schema({vol.Required("otp_code"): str}),
                     errors=errors,
                 )
-            except (CannotConnectError, FinanzflussAPIError):
+            except CannotConnectError, FinanzflussAPIError:
                 errors["base"] = "cannot_connect"
                 return self.async_show_form(
                     step_id="reauth_mfa",
