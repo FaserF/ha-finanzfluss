@@ -1,4 +1,4 @@
-﻿name: Bug Report
+name: Bug Report
 description: Report a bug with the finanzfluss Home Assistant integration
 title: '[Bug]: '
 labels: ['bug', 'triage']
@@ -9,9 +9,9 @@ body:
     attributes:
       value: |
         ## Before submitting
-        - ðŸ” Search [existing issues](https://github.com/FaserF/ha-finanzfluss/issues) to avoid duplicates
-        - ðŸ“– Check the [Documentation Site](https://faserf.github.io/ha-finanzfluss/)
-        - ðŸ”— View the integration: [![Open your Home Assistant instance and show the finanzfluss integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=finanzfluss)
+        - 🔍 Search [existing issues](https://github.com/FaserF/ha-finanzfluss/issues) to avoid duplicates
+        - 📖 Check the [Documentation Site](https://faserf.github.io/ha-finanzfluss/)
+        - 🔗 View the integration: [![Open your Home Assistant instance and show the finanzfluss integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=finanzfluss)
 
   - type: input
     id: integration_version
