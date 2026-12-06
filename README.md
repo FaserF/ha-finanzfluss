@@ -57,7 +57,6 @@ A **Home Assistant custom integration** for [Finanzfluss Copilot](https://www.fi
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
 
 <!-- ha-marketplace:exclude-start -->
@@ -117,6 +116,8 @@ After the initial setup, click **Configure** on the integration card to adjust b
 
 > [!NOTE]
 > If you fill in both email **and** password, the integration will re-authenticate immediately and update the stored tokens. If MFA is enabled on the account, you will be prompted for a fresh OTP code.
+
+<!-- -->
 
 > [!TIP]
 > Changing the update interval restarts the integration automatically so the new polling rate takes effect immediately.
@@ -268,12 +269,15 @@ Each `positions` entry:
 ### 📅 Budget Sensors
 
 #### `sensor.finanzfluss_budget_total` *(disabled by default)*
+
 Total budget limit for the current month.
 
 #### `sensor.finanzfluss_budget_spent` *(disabled by default)*
+
 Total amount spent against the budget this month.
 
 #### Per-category budget: `sensor.finanzfluss_budget_<category>`
+
 Spent amount for a specific budget category.
 
 **Attributes:**
@@ -285,6 +289,7 @@ Spent amount for a specific budget category.
 | `color` | Display colour (hex) |
 
 #### `sensor.finanzfluss_budget_<category>_remaining` *(disabled by default)*
+
 Remaining budget for a specific category.
 
 ---
@@ -378,6 +383,7 @@ action:
         {{ states('sensor.finanzfluss_savings_rate') }}%.
         Time to review your expenses!
 ```
+
 </details>
 
 <details>
@@ -397,6 +403,7 @@ action:
         You have exceeded your monthly budget by
         {{ (states('sensor.finanzfluss_budget_remaining') | float * -1) | round(2) }} EUR.
 ```
+
 </details>
 
 <details>
@@ -419,6 +426,7 @@ action:
         Total investments: {{ states('sensor.finanzfluss_investment_total') }} EUR.
         Net worth: {{ states('sensor.finanzfluss_net_worth') }} EUR.
 ```
+
 </details>
 
 <details>
@@ -439,6 +447,7 @@ action:
         Noch {{ states('sensor.finanzfluss_exemption_order_ing') }} EUR
         Freistellungsauftrag bei ING verfügbar.
 ```
+
 </details>
 
 <details>
@@ -458,6 +467,7 @@ action:
         Diesen Monat wurden bereits
         {{ states('sensor.finanzfluss_monthly_expenses') }} EUR ausgegeben.
 ```
+
 </details>
 
 ---
@@ -484,6 +494,7 @@ Exports coordinator state with sensitive fields (tokens, passwords) redacted for
 ### How are depot values and Net Worth calculated?
 
 The Finanzfluss Backend API handles depot accounts as follows:
+
 - **With Finanzfluss Plus**: The integration operates **100% natively**, fetching live depot market values, stock/ETF positions, cost basis, and unrealised returns directly from `/v2/investments/breakdown`.
 - **Without Finanzfluss Plus**: Since the backend restricts investment breakdown endpoints (`HTTP 402 Payment Required`), the integration automatically activates a **seamless fallback calculation**. It analyzes transaction history for security purchases, savings plans, and transfers, aggregating an estimated investment total and adding it to your `Net Worth` sensor automatically without requiring manual user input.
 
@@ -494,7 +505,6 @@ No. Sensitive tokens (`wapiAccessToken` and `Bearer` authorization headers) are 
 ### Cashflow / budget sensors show "Unknown"?
 
 Requires at least one month of transaction data in Finanzfluss Copilot. Check the Home Assistant logs for `WARNING` messages from the `finanzfluss` component.
-
 
 ### Sensors stop updating / show "Unavailable"?
 
@@ -511,6 +521,7 @@ Open **Settings → Devices & Services → Finanzfluss → Configure** (the Opti
 ## 🧑‍💻 Development
 
 This project uses modern Python development tools:
+
 - `ruff` for linting and formatting
 - `mypy` for static type checking
 - `pytest` for unit testing
