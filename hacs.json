@@ -1,8 +1,10 @@
 {
   "name": "Finanzfluss Copilot",
-  "homeassistant": "2024.11.0",
+  "homeassistant": "2026.12.0",
   "render_readme": true,
   "zip_release": true,
   "filename": "finanzfluss.zip",
-  "country": ["DE"]
+  "country": [
+    "DE"
+  ]
 }

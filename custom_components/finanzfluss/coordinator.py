@@ -8,7 +8,11 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import storage
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 
 from .api import CannotConnectError, FinanzflussAPI, InvalidAuthError
@@ -146,7 +150,7 @@ class FinanzflussDataUpdateCoordinator(DataUpdateCoordinator[dict]):
                     ) from conn_err
             except CannotConnectError as conn_err:
                 self._handle_failure(conn_err)
-                raise UpdateFailed("Connection error during data fetch") from conn_err
+                raise UpdateFailedUnreachable("Connection error during data fetch") from conn_err
             except Exception as err:
                 self._handle_failure(err)
                 raise UpdateFailed(f"Unexpected error fetching data: {err}") from err
@@ -221,7 +225,7 @@ class FinanzflussDataUpdateCoordinator(DataUpdateCoordinator[dict]):
                 raise res
 
         if isinstance(accounts_res, CannotConnectError):
-            raise UpdateFailed(f"Cannot connect to Finanzfluss API: {accounts_res}")
+            raise UpdateFailedUnreachable(f"Cannot connect to Finanzfluss API: {accounts_res}")
 
         accounts_data = accounts_res if isinstance(accounts_res, dict) else {}
         budgets_data = budgets_res if isinstance(budgets_res, dict) else {}
