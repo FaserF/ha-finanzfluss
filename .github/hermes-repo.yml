@@ -27,3 +27,5 @@ permissions:
     - resolve
     - autofix
     - pause
+deprecated: true
+replacement: "FaserF/ha-finance-hub"
